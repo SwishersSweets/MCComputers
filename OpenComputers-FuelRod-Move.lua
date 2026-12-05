@@ -3,8 +3,10 @@ local transposer = require("component").transposer
 local sourceSide = 4
 local targetSide = 1
 local targetLabel = "Quad Fuel Rod (Depleted MOX)"
+local replaceLabel = "Quad Fuel Rod (MOX)"
 
 local size = transposer.getInventorySize(sourceSide)
+local chest = transposer.getInventorySize(targetSide)
 
 if size then
     for slot = 1, size do
@@ -20,6 +22,25 @@ if size then
 
             if moved > 0 then
                 print("Moved " .. moved .. "x " .. item.label)
+            end
+        end -- if item
+    end -- for local
+end -- if size
+
+if chest then
+  for slt = 1, chest do
+      local fitem = transposer.getStackInSlot(targetSide, slt)
+
+        if fitem and fitem.label == replaceLabel then
+            local movd = transposer.transferItem(
+                targetSide,
+                sourceSide,
+                fitem.size,
+                slt
+            )
+        
+            if movd > 0 then
+                print("Moved " .. movd .. "x " .. fitem.label)
             end
         end
     end
