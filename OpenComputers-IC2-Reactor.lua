@@ -3,6 +3,8 @@ local sides = require("sides")
 local rs = c.redstone
 local reactor = c.reactor_chamber
 local alarm = c.os_alarm
+local refuel = dofile "OpenComputers-FuelRod-Move.lua"
+
 -- Initial Setup
 alarm.setAlarm("klaxon1")
 alarm.setRange(150)
@@ -16,8 +18,12 @@ function oofCheck()
   if reactor.producesEnergy() == true then
    if reactor.getReactorEnergyOutput() == 0.0 then
     rs.setOutput(2,0)
-    print("OUT OF FUEL")
-    dofile "OpenComputers-FuelRod-Move.lua"
+    print("Refueling")
+      if refuel == 1 then
+        print("Refueled")
+      else
+        print("OUT OF FUEL")
+      end
     error("OUT OF FUEL")
     else
       return 0

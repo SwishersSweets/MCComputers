@@ -41,6 +41,9 @@ if chest then
         
             if movd > 0 then
                 print("Moved " .. movd .. "x " .. fitem.label)
+                return 1
+              else
+              return 0
             end
         end
     end
